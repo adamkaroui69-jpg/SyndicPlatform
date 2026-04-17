@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Syndic.MobileApp.Views.LoginPage"
+             Title="Login"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F3F4F6">
+
+    <StackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+        <Label Text="SyndicPlatform" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#1E3A8A" Margin="0,0,0,40" />
+        
+        <Frame CornerRadius="12" Padding="20" HasShadow="True" BorderColor="Transparent" BackgroundColor="White">
+            <StackLayout Spacing="15">
+                <Entry x:Name="EmailEntry" Placeholder="Email Context" Keyboard="Email" HeightRequest="50" />
+                <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" HeightRequest="50" />
+                
+                <Button Text="Login" BackgroundColor="#2563EB" TextColor="White" CornerRadius="8" HeightRequest="50" Clicked="OnLoginClicked" Margin="0,15,0,0"/>
+                <Button Text="Don't have an account? Register" BackgroundColor="Transparent" TextColor="#6B7280" Clicked="OnRegisterClicked" />
+            </StackLayout>
+        </Frame>
+    </StackLayout>
+</ContentPage>

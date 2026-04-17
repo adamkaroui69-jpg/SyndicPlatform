@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Syndic.MobileApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Syndic.MobileApp"
+    xmlns:views="clr-namespace:Syndic.MobileApp.Views"
+    Shell.FlyoutBehavior="Flyout">
+
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="LoginPage"
+        Shell.FlyoutItemIsVisible="False" />
+
+    <FlyoutItem Title="Overview">
+        <Tab Title="Dashboard" Icon="home.png">
+            <ShellContent ContentTemplate="{DataTemplate views:DashboardPage}" Route="DashboardPage" />
+        </Tab>
+        <Tab Title="News" Icon="news.png">
+            <!-- <ShellContent ContentTemplate="{DataTemplate views:NewsPage}" /> -->
+        </Tab>
+    </FlyoutItem>
+    
+    <FlyoutItem Title="Financials">
+        <Tab Title="Make Payment" Icon="payment.png">
+            <!-- <ShellContent ContentTemplate="{DataTemplate views:PaymentPage}" /> -->
+        </Tab>
+        <Tab Title="History" Icon="history.png">
+            <!-- <ShellContent ContentTemplate="{DataTemplate views:HistoryPage}" /> -->
+        </Tab>
+    </FlyoutItem>
+    
+</Shell>
