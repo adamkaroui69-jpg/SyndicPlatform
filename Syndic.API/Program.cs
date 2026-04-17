@@ -1,4 +1,5 @@
 using System.Text;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Syndic.Infrastructure;
@@ -75,5 +76,12 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Execute Database Migrations Automatically for PostgreSQL (Supabase / Render)
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<Syndic.Infrastructure.Data.ApplicationDbContext>();
+    dbContext.Database.Migrate();
+}
 
 app.Run();
