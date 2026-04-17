@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: syndicplatform-api
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        sync: false   # Set this manually in Render dashboard (your SQL Server connection string)
+      - key: AppSettings__Token
+        sync: false   # Set this manually in Render dashboard (JWT secret key)
+      - key: Stripe__SecretKey
+        sync: false   # Set this manually in Render dashboard
+      - key: Stripe__WebhookSecret
+        sync: false   # Set this manually in Render dashboard

@@ -12,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddHealthChecks();
 
 // Configure Infrastructure and Dependency Injection
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
@@ -61,13 +62,12 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Enable Swagger on all environments (Render uses HTTPS at edge, not in container)
+app.UseSwagger();
+app.UseSwaggerUI();
 
-app.UseHttpsRedirection();
+// Health check endpoint (required by Dockerfile HEALTHCHECK)
+app.MapHealthChecks("/health");
 
 app.UseRateLimiter(); // Enable configured Rate Limiting securely
 

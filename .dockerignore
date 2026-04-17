@@ -1,0 +1,14 @@
+# Docker ignore - exclude unnecessary files from build context
+bin/
+obj/
+.vs/
+.idea/
+**/.git
+**/*.user
+**/TestResults/
+**/Migrations/
+
+# Secrets - never include
+**/appsettings.Development.json
+**/*.pfx
+**/*.p12
