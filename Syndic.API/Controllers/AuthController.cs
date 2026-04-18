@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Syndic.Domain.Entities;
 using Syndic.Domain.Interfaces;
 using Syndic.Shared.DTOs;
@@ -102,5 +103,23 @@ public class AuthController : ControllerBase
             AccessToken = newAccessToken,
             RefreshToken = newRefreshToken
         });
+    }
+
+    [Authorize]
+    [HttpPost("register-fcm-token")]
+    public async Task<IActionResult> RegisterFcmToken([FromBody] FcmTokenDto tokenDto)
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+        if (userIdClaim == null || !int.TryParse(userIdClaim.Value, out int userId))
+            return Unauthorized("Invalid user token");
+
+        var user = await _userRepository.GetByIdAsync(userId);
+        if (user == null)
+            return NotFound("User not found");
+
+        user.FcmToken = tokenDto.FcmToken;
+        await _userRepository.UpdateAsync(user);
+
+        return Ok("FCM token successfully registered and mapped securely.");
     }
 }
