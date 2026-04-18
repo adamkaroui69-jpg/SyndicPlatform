@@ -3,6 +3,7 @@ using Serilog;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Asp.Versioning;
 using Syndic.Infrastructure;
 using Syndic.API.Middleware;
 using Microsoft.AspNetCore.RateLimiting;
@@ -15,6 +16,15 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHealthChecks();
+builder.Services.AddOutputCache(); // Caching heavily accessed endpoints
+
+// Enable API Versioning for backwards compatibility
+builder.Services.AddApiVersioning(options =>
+{
+    options.DefaultApiVersion = new ApiVersion(1, 0);
+    options.AssumeDefaultVersionWhenUnspecified = true;
+    options.ReportApiVersions = true;
+});
 
 // Configure Infrastructure and Dependency Injection
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
@@ -67,6 +77,9 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 app.UseMiddleware<GlobalExceptionMiddleware>();
 app.UseMiddleware<RequestLoggingMiddleware>();
+
+// Enable Caching on Middleware pipeline natively
+app.UseOutputCache();
 
 // Enable Swagger on all environments (Render uses HTTPS at edge, not in container)
 app.UseSwagger();
